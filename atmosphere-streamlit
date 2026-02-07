@@ -1,0 +1,110 @@
+import streamlit as st
+from PIL import Image
+
+# -------------------
+# Page config
+# -------------------
+st.set_page_config(
+    page_title="Earth's Atmosphere",
+    page_icon="🌍",
+    layout="wide"
+)
+
+# -------------------
+# Load banner
+# -------------------
+try:
+    banner = Image.open("assets/banner.jpg")
+    st.image(banner, use_container_width=True)
+except:
+    st.title("🌍 ชั้นบรรยากาศของโลก")
+
+# -------------------
+# Header
+# -------------------
+st.markdown(
+    """
+    <h1 style='text-align:center;'>ชั้นบรรยากาศของโลก</h1>
+    <p style='text-align:center;font-size:18px;'>
+    เรียนรู้โครงสร้างของชั้นบรรยากาศ ตั้งแต่พื้นโลกจนถึงอวกาศ
+    </p>
+    """,
+    unsafe_allow_html=True
+)
+
+st.divider()
+
+# -------------------
+# Navigation
+# -------------------
+menu = st.columns(5)
+
+sections = [
+    "Troposphere",
+    "Stratosphere",
+    "Mesosphere",
+    "Thermosphere",
+    "Exosphere"
+]
+
+choice = st.radio(
+    "เลือกชั้นบรรยากาศ:",
+    sections,
+    horizontal=True
+)
+
+# -------------------
+# Content
+# -------------------
+def show_layer(title, height, temp, detail):
+    st.subheader(title)
+    st.write(f"📏 ความสูง: {height}")
+    st.write(f"🌡️ อุณหภูมิ: {temp}")
+    st.write(detail)
+
+
+if choice == "Troposphere":
+    show_layer(
+        "Troposphere (ชั้นล่างสุด)",
+        "0–12 km",
+        "ลดลงเมื่อสูงขึ้น",
+        "เป็นบริเวณที่เกิดสภาพอากาศ เมฆ ฝน พายุ"
+    )
+
+elif choice == "Stratosphere":
+    show_layer(
+        "Stratosphere",
+        "12–50 km",
+        "เพิ่มขึ้นตามความสูง",
+        "มีชั้นโอโซนช่วยดูดกลืนรังสี UV"
+    )
+
+elif choice == "Mesosphere":
+    show_layer(
+        "Mesosphere",
+        "50–85 km",
+        "ต่ำมาก",
+        "อุกกาบาตส่วนใหญ่เผาไหม้ในชั้นนี้"
+    )
+
+elif choice == "Thermosphere":
+    show_layer(
+        "Thermosphere",
+        "85–600 km",
+        "สูงมาก",
+        "เกิดแสงออโรรา และมีสถานีอวกาศ"
+    )
+
+elif choice == "Exosphere":
+    show_layer(
+        "Exosphere",
+        "600 km ขึ้นไป",
+        "เบาบางมาก",
+        "เป็นขอบเขตระหว่างโลกกับอวกาศ"
+    )
+
+# -------------------
+# Footer
+# -------------------
+st.divider()
+st.caption("จัดทำเพื่อการศึกษา | Earth Atmosphere Web with Streamlit")
